@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict Salary</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <a href="/predict">Predict</a>
+</nav>
+
+<div class="container">
+
+    <h1>💰 Predict Salary</h1>
+
+    <form action="/result" method="post">
+
+        <input name="education" placeholder="Education" required>
+
+        <input name="experience" type="number" placeholder="Experience" required>
+
+        <input name="location" placeholder="Location" required>
+
+        <input name="job" placeholder="Job Title" required>
+
+        <input name="age" type="number" placeholder="Age" required>
+
+        <input name="gender" placeholder="Gender" required>
+
+        <button type="submit">Predict Salary</button>
+    </form>
+
+    {% if prediction_text %}
+        <h2 class="result">{{ prediction_text }}</h2>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

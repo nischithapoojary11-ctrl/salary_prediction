@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Salary Prediction System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+            color:#222;
+        }
+
+        /* NAVBAR */
+
+        nav{
+            background:#0f172a;
+            padding:18px 60px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        nav h2{
+            color:white;
+            font-size:30px;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:25px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#38bdf8;
+        }
+
+        /* HERO */
+
+        .hero{
+            height:90vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+            url('/static/images/pic1.jpeg');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            color:white;
+            padding:20px;
+        }
+
+        .hero-content h1{
+            font-size:70px;
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+            font-size:22px;
+            width:70%;
+            margin:auto;
+            line-height:1.7;
+        }
+
+        /* ABOUT */
+
+        .about-section{
+            width:85%;
+            margin:100px auto;
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .about-section img{
+            width:100%;
+            border-radius:20px;
+            box-shadow:0px 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .about-text h2{
+            font-size:45px;
+            margin-bottom:20px;
+            color:#2563eb;
+        }
+
+        .about-text p{
+            font-size:18px;
+            line-height:1.8;
+            color:#444;
+        }
+
+        /* FEATURES */
+
+        .features{
+            width:90%;
+            margin:100px auto;
+            text-align:center;
+        }
+
+        .features h2{
+            font-size:50px;
+            margin-bottom:50px;
+            color:#0f172a;
+        }
+
+        .feature-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .feature-card{
+            background:white;
+            padding:35px;
+            border-radius:20px;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+            transition:0.4s;
+        }
+
+        .feature-card:hover{
+            transform:translateY(-10px);
+        }
+
+        .feature-card img{
+            width:90px;
+            margin-bottom:20px;
+        }
+
+        .feature-card h3{
+            margin-bottom:15px;
+            color:#2563eb;
+        }
+
+        .feature-card p{
+            color:#555;
+            line-height:1.7;
+        }
+
+        /* STATS */
+
+        .stats{
+            background:#2563eb;
+            color:white;
+            padding:90px 10%;
+            margin-top:80px;
+        }
+
+        .stats-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:30px;
+            text-align:center;
+        }
+
+        .stat-box{
+            background:rgba(255,255,255,0.1);
+            padding:35px;
+            border-radius:20px;
+        }
+
+        .stat-box h1{
+            font-size:60px;
+            margin-bottom:10px;
+        }
+
+        .stat-box p{
+            font-size:22px;
+        }
+
+        /* WORKFLOW */
+
+        .workflow{
+            width:90%;
+            margin:100px auto;
+            text-align:center;
+        }
+
+        .workflow h2{
+            font-size:50px;
+            margin-bottom:50px;
+        }
+
+        .steps{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:25px;
+        }
+
+        .step{
+            background:white;
+            width:250px;
+            padding:35px;
+            border-radius:18px;
+            box-shadow:0px 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .step span{
+            width:60px;
+            height:60px;
+            background:#2563eb;
+            display:inline-flex;
+            justify-content:center;
+            align-items:center;
+            border-radius:50%;
+            color:white;
+            font-size:25px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .step h3{
+            margin-bottom:15px;
+            color:#2563eb;
+        }
+
+        /* TECHNOLOGY */
+
+        .technology{
+            width:85%;
+            margin:100px auto;
+            text-align:center;
+        }
+
+        .technology h2{
+            font-size:50px;
+            margin-bottom:40px;
+        }
+
+        .tech-box{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:20px;
+        }
+
+        .tech-box div{
+            background:white;
+            padding:18px 35px;
+            border-radius:50px;
+            box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+            font-size:18px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .tech-box div:hover{
+            background:#2563eb;
+            color:white;
+        }
+
+        /* GALLERY */
+
+        .gallery{
+            width:90%;
+            margin:100px auto;
+            text-align:center;
+        }
+
+        .gallery h2{
+            font-size:50px;
+            margin-bottom:50px;
+        }
+
+        .gallery-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+            gap:25px;
+        }
+
+        .gallery-grid img{
+            width:100%;
+            height:280px;
+            object-fit:cover;
+            border-radius:20px;
+            transition:0.4s;
+            box-shadow:0px 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .gallery-grid img:hover{
+            transform:scale(1.05);
+        }
+
+        /* FOOTER */
+
+        footer{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:35px;
+            margin-top:100px;
+        }
+
+        footer p{
+            margin-top:10px;
+            color:#ddd;
+        }
+
+        @media(max-width:900px){
+
+            .hero-content h1{
+                font-size:42px;
+            }
+
+            .hero-content p{
+                width:100%;
+                font-size:18px;
+            }
+
+            .about-section{
+                grid-template-columns:1fr;
+            }
+
+            nav{
+                flex-direction:column;
+                gap:15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <h2>Salary Predictor</h2>
+
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/predict">Predict</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>AI Salary Prediction System</h1>
+
+            <p>
+                Advanced Machine Learning platform that predicts salaries
+                using education, experience, location, job role, age, and gender.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about-section">
+
+        <img src="{{ url_for('static', filename='images/pic2.jpeg') }}">
+
+        <div class="about-text">
+
+            <h2>About The Project</h2>
+
+            <p>
+                This project is developed using Flask and Machine Learning.
+                The system predicts employee salaries using Random Forest Regression.
+            </p>
+
+            <br>
+
+            <p>
+                It demonstrates data preprocessing, AI prediction systems,
+                frontend-backend integration, and responsive web design.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h2>Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <img src="{{ url_for('static', filename='images/pic3.png') }}">
+
+                <h3>Machine Learning</h3>
+
+                <p>
+                    Uses Random Forest Regression for accurate salary prediction.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <img src="{{ url_for('static', filename='images/pic4.png') }}">
+
+                <h3>AI Prediction</h3>
+
+                <p>
+                    Predict salaries instantly using advanced AI algorithms.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <img src="{{ url_for('static', filename='images/pic5.png') }}">
+
+                <h3>Real Dataset</h3>
+
+                <p>
+                    Trained using real-world salary datasets.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <img src="{{ url_for('static', filename='images/pic6.png') }}">
+
+                <h3>Responsive Design</h3>
+
+                <p>
+                    Fully responsive website for desktop and mobile.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- STATS -->
+
+    <section class="stats">
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+                <h1>95%</h1>
+                <p>Prediction Accuracy</p>
+            </div>
+
+            <div class="stat-box">
+                <h1>10K+</h1>
+                <p>Dataset Records</p>
+            </div>
+
+            <div class="stat-box">
+                <h1>AI</h1>
+                <p>Powered System</p>
+            </div>
+
+            <div class="stat-box">
+                <h1>24/7</h1>
+                <p>Prediction Access</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WORKFLOW -->
+
+    <section class="workflow">
+
+        <h2>Project Workflow</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <span>1</span>
+                <h3>Collect Data</h3>
+                <p>Import employee salary dataset.</p>
+            </div>
+
+            <div class="step">
+                <span>2</span>
+                <h3>Clean Data</h3>
+                <p>Process and prepare dataset.</p>
+            </div>
+
+            <div class="step">
+                <span>3</span>
+                <h3>Train Model</h3>
+                <p>Train Machine Learning algorithm.</p>
+            </div>
+
+            <div class="step">
+                <span>4</span>
+                <h3>Predict Salary</h3>
+                <p>Generate salary predictions.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TECHNOLOGY -->
+
+    <section class="technology">
+
+        <h2>Technologies Used</h2>
+
+        <div class="tech-box">
+
+            <div>Python</div>
+            <div>Flask</div>
+            <div>Machine Learning</div>
+            <div>Scikit-Learn</div>
+            <div>Pandas</div>
+            <div>HTML</div>
+            <div>CSS</div>
+
+        </div>
+
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="gallery">
+
+        <h2>Project Gallery</h2>
+
+        <div class="gallery-grid">
+
+            <img src="{{ url_for('static', filename='images/pic1.jpeg') }}">
+
+            <img src="{{ url_for('static', filename='images/pic2.jpeg') }}">
+
+            <img src="{{ url_for('static', filename='images/pic3.png') }}">
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Salary Prediction System</h2>
+
+        <p>
+            Built using Flask, Python & Machine Learning
+        </p>
+
+    </footer>
+
+</body>
+</html>
